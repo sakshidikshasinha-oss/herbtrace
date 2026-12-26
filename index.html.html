@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HERBTRACE | Herbal Product Transparency</title>
+<style>
+:root{--green:#1f6b4a;--dark:#123b2c;--mint:#eaf5ee;--gold:#d6a84f;--ink:#20332a;--muted:#687970;--line:#dce8df;--bg:#f6faf7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#123b2c,#24754f);color:white;padding:24px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:2px}.brand small{display:block;font-size:11px;font-weight:500;letter-spacing:1.5px;margin-top:4px;color:#d6eadc}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:#ffffff18;color:white;border:1px solid #ffffff55;border-radius:20px;padding:9px 13px;cursor:pointer}
+main{max-width:1120px;margin:26px auto;padding:0 18px}.hero{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center;box-shadow:0 8px 28px #183b2810}
+h1{font-size:clamp(27px,4vw,42px);margin:0 0 10px;color:var(--dark)}h2{font-size:23px;margin:0 0 8px;color:var(--dark)}h3{margin:0 0 8px}.sub{color:var(--muted);line-height:1.55}.hero-art{background:var(--mint);border-radius:16px;padding:22px;text-align:center;font-size:54px}.hero-art strong{display:block;font-size:16px;color:var(--dark);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #183b2808}.metric{font-size:30px;color:var(--green);font-weight:800}.muted{color:var(--muted);font-size:13px}.section{display:none;margin-top:20px}.section.active{display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #cbdacf;border-radius:9px;padding:11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--green);color:white;font-weight:700;cursor:pointer;margin-top:14px}.btn.secondary{background:#e8f2eb;color:var(--dark);border:1px solid var(--line)}.btn.gold{background:#b98525}.pill{display:inline-block;background:#e8f4eb;color:var(--green);border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.qrwrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.qrbox{width:220px;min-height:220px;border:1px dashed #a9c4b0;border-radius:14px;display:grid;place-items:center;background:#fbfefb;padding:12px}.qrbox img{max-width:190px}.info-list{padding-left:19px;line-height:1.8}.notice{background:#fff8e8;border:1px solid #f0dfb8;padding:12px;border-radius:10px;color:#75551b;font-size:13px;line-height:1.5;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero-art{font-size:42px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🌿 HERBTRACE<small>HERBAL • TRUST • TRACEABILITY</small></div>
+  <nav>
+    <button onclick="show('home')">Home</button><button onclick="show('register')">Company Register</button><button onclick="show('products')">Products</button><button onclick="show('plans')">Plans</button><button onclick="show('scan')">Customer View</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="section active">
+ <div class="hero">
+  <div><span class="pill">A biotechnology-based startup concept</span><h1>Know what goes into your herbal products.</h1>
+   <p class="sub">HERBTRACE helps herbal cosmetic brands share clear, batch-linked information with customers through a unique QR code on each product.</p>
+   <button class="btn" onclick="show('register')">Register a company</button> <button class="btn secondary" onclick="show('products')">Explore product record</button>
+  </div><div class="hero-art">🌱 ➜ 🧴 ➜ ▦<strong>From botanical source to customer</strong></div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="metric" id="companyCount">0</div><b>Registered demo companies</b><p class="muted">Sample entries in this browser</p></div>
+  <div class="card"><div class="metric" id="productCount">1</div><b>Product records</b><p class="muted">Includes a sample product</p></div>
+  <div class="card"><div class="metric">QR</div><b>Product traceability</b><p class="muted">Scan to view product information</p></div>
+ </div>
+ <div class="card"><h2>How it works</h2><div class="grid">
+  <div><h3>1. Company joins</h3><p class="sub">A herbal brand registers and selects a subscription plan.</p></div>
+  <div><h3>2. Product is listed</h3><p class="sub">The brand submits ingredient, source and batch information.</p></div>
+  <div><h3>3. Customer scans</h3><p class="sub">A QR code opens the product's information page.</p></div>
+ </div></div>
+</section>
+<section id="register" class="section">
+ <div class="card"><h2>Company registration</h2><p class="sub">Demo form for a herbal cosmetic company.</p>
+ <div class="two"><div><label>Company / brand name</label><input id="company" placeholder="e.g. GreenLeaf Naturals"></div><div><label>Contact email</label><input id="email" type="email" placeholder="company@example.com"></div></div>
+ <div class="two"><div><label>Contact person</label><input id="person" placeholder="Name"></div><div><label>Subscription plan</label><select id="plan"><option>Monthly</option><option>Yearly</option><option>Demo / trial</option></select></div></div>
+ <button class="btn" onclick="registerCompany()">Submit registration</button><p id="regMsg" class="sub"></p>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Registered demo companies</h3><div id="companyList" class="muted">No companies registered yet.</div></div>
+</section>
+<section id="products" class="section">
+ <div class="card"><h2>Product registration</h2><p class="sub">Enter the details that will be shown to customers after scanning.</p>
+ <div class="two"><div><label>Product name</label><input id="pname" value="Aloe Vera Herbal Gel"></div><div><label>Brand / company</label><input id="pbrand" value="GreenLeaf Naturals"></div></div>
+ <div class="two"><div><label>Botanical ingredient</label><input id="botanical" value="Aloe vera (Aloe barbadensis Miller)"></div><div><label>Batch number</label><input id="batch" value="HT001"></div></div>
+ <label>Ingredient source / origin</label><input id="source" value="Aloe vera leaves — sample farm, Rajasthan">
+ <label>Supplier details</label><input id="supplier" value="Sample Supplier A (demonstration data)">
+ <label>Manufacturing and processing details</label><textarea id="process">Leaves received, cleaned and processed for gel formulation. Demonstration record only.</textarea>
+ <label>Quality-testing information</label><textarea id="quality">Sample quality record: identity and basic quality checks recorded. Not a real laboratory certificate.</textarea>
+ <button class="btn" onclick="saveProduct()">Save product and create QR</button>
+ <div id="productResult" style="margin-top:18px"></div>
+ </div>
+</section>
+<section id="plans" class="section">
+ <h2>Subscription plans</h2><p class="sub">Illustrative pricing for the college startup prototype. These are proposed prices, not active payment plans.</p>
+ <div class="grid">
+  <div class="card"><span class="pill">Starter</span><h2>Monthly</h2><div class="metric">₹499</div><p class="muted">per month · proposed</p><ul class="info-list"><li>Company profile</li><li>Up to 10 product records</li><li>QR code generation</li></ul><button class="btn" onclick="choosePlan('Monthly')">Select monthly</button></div>
+  <div class="card"><span class="pill">Popular</span><h2>Annual</h2><div class="metric">₹4,999</div><p class="muted">per year · proposed</p><ul class="info-list"><li>Company profile</li><li>Up to 100 product records</li><li>QR code generation</li></ul><button class="btn" onclick="choosePlan('Yearly')">Select annual</button></div>
+  <div class="card"><span class="pill">For demo</span><h2>Trial</h2><div class="metric">Free</div><p class="muted">college demonstration</p><ul class="info-list"><li>Sample product record</li><li>QR demo</li><li>No payment collected</li></ul><button class="btn secondary" onclick="show('products')">Try demo</button></div>
+ </div>
+ <div class="notice">The registration fee and subscription model are proposed business features. This prototype does not collect payments or create real subscriptions.</div>
+</section>
+<section id="scan" class="section">
+ <div class="card"><span class="pill">Customer product page</span><h2 id="viewName">Aloe Vera Herbal Gel</h2><p class="sub" id="viewBrand">GreenLeaf Naturals · Batch HT001</p>
+ <div class="two"><div><h3>Ingredient and origin</h3><p id="viewBotanical">Aloe vera (Aloe barbadensis Miller)</p><p id="viewSource" class="sub">Aloe vera leaves — sample farm, Rajasthan</p><h3>Supplier</h3><p id="viewSupplier">Sample Supplier A</p></div><div><h3>Processing details</h3><p id="viewProcess" class="sub"></p><h3>Quality information</h3><p id="viewQuality" class="sub"></p></div></div>
+ <div class="notice">Transparency note: information is supplied by the participating company. HERBTRACE should identify which details have been independently verified and which are company-provided.</div>
+ </div>
+</section>
+</main>
+<footer>HERBTRACE · College working prototype · Sample information only</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+
+const STORAGE_PRODUCTS='herbtrace_products_v2';
+const STORAGE_COMPANIES='herbtrace_companies_v1';
+let companies=loadJSON(STORAGE_COMPANIES,[]);
+let products=loadJSON(STORAGE_PRODUCTS,[]);
+if(products.length===0){
+ products=[{id:'HT-DEMO-001',name:'Aloe Vera Herbal Gel',brand:'GreenLeaf Naturals',botanical:'Aloe vera (Aloe barbadensis Miller)',batch:'HT001',source:'Aloe vera leaves — sample farm, Rajasthan',supplier:'Sample Supplier A (demonstration data)',process:'Leaves received, cleaned and processed for gel formulation. Demonstration record only.',quality:'Sample quality record: identity and basic quality checks recorded. Not a real laboratory certificate.',createdAt:'demo'}];
+ try{localStorage.setItem(STORAGE_PRODUCTS,JSON.stringify(products))}catch(e){}
+}
+let product=null;
+function loadJSON(key,fallback){try{const x=JSON.parse(localStorage.getItem(key));return Array.isArray(x)?x:fallback}catch(e){return fallback}}
+function persist(){localStorage.setItem(STORAGE_PRODUCTS,JSON.stringify(products));localStorage.setItem(STORAGE_COMPANIES,JSON.stringify(companies))}
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='scan')renderCustomer();if(id==='home')updateCounts();window.scrollTo(0,0)}
+function updateCounts(){document.getElementById('companyCount').textContent=companies.length;document.getElementById('productCount').textContent=products.length}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function registerCompany(){
+ const n=v('company'),e=v('email'),p=v('person'),pl=document.getElementById('plan').value;
+ if(!n||!e){document.getElementById('regMsg').textContent='Please enter company name and email.';return}
+ companies.push({id:makeId(),n,e,p,pl,createdAt:new Date().toISOString()});
+ persist();document.getElementById('regMsg').textContent='Demo registration saved in this browser!';
+ renderCompanies();updateCounts()
+}
+function renderCompanies(){
+ const el=document.getElementById('companyList');
+ el.innerHTML=companies.length?companies.map(c=>'<p><b>'+escapeHtml(c.n)+'</b> — '+escapeHtml(c.pl)+' plan · '+escapeHtml(c.e)+'</p>').join(''):'No companies registered yet.';
+}
+function makeId(){return 'HT-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+function v(id){return document.getElementById(id).value.trim()}
+function encodeRecord(obj){
+ const bytes=new TextEncoder().encode(JSON.stringify(obj));
+ let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));
+ return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeRecord(str){
+ if(!/^[A-Za-z0-9_-]+$/.test(str))throw new Error('Invalid product link.');
+ const base=str.replace(/-/g,'+').replace(/_/g,'/');
+ const binary=atob(base+'='.repeat((4-base.length%4)%4));
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ const obj=JSON.parse(new TextDecoder().decode(bytes));
+ const required=['id','name','brand','botanical','batch','source','supplier','process','quality'];
+ if(!obj||required.some(k=>typeof obj[k]!=='string'||!obj[k].trim()))throw new Error('This QR link does not contain a valid product record.');
+ return obj;
+}
+function saveProduct(){
+ const p={id:makeId(),name:v('pname'),brand:v('pbrand'),botanical:v('botanical'),batch:v('batch'),source:v('source'),supplier:v('supplier'),process:v('process'),quality:v('quality'),createdAt:new Date().toISOString()};
+ if(Object.entries(p).some(([k,val])=>!['createdAt','id'].includes(k)&&!val)){document.getElementById('productResult').innerHTML='<div class="notice">Please complete all product information fields before saving.</div>';return}
+ // Keep a browser copy for the Products list; the QR link carries this exact batch record.
+ products.push(p);
+ try{persist()}catch(e){products.pop();document.getElementById('productResult').innerHTML='<div class="notice">Could not save this record in browser storage. Check available browser storage and try again.</div>';return}
+ product=p;
+ const target=location.href.split('#')[0]+'#product='+encodeRecord(p);
+ renderCustomer();
+ document.getElementById('productResult').innerHTML='<div class="qrwrap"><div class="qrbox" id="qrBox"><span class="muted">Generating QR code…</span></div><div><h3>Product saved: '+escapeHtml(p.name)+'</h3><p class="sub">Batch '+escapeHtml(p.batch)+' · Record ID '+escapeHtml(p.id)+'</p><p class="sub">This QR link opens this exact product and batch on any phone when the website is hosted online.</p><button class="btn secondary" id="downloadQR" type="button">Download QR code</button> <button class="btn secondary" type="button" onclick="printQR()">Print QR label</button> <button class="btn secondary" type="button" onclick="show(\'scan\')">Preview customer page</button></div></div><div class="notice">For phone-to-phone scanning, publish this website first and create the QR code from its public HTTPS address. The QR link contains the submitted product information so the customer page can open on another device. Keep product details non-confidential.</div>';
+ if(typeof QRCode==='undefined'){document.getElementById('qrBox').innerHTML='<span class="muted">QR library could not load. Connect to the internet and reload the page.</span>';return}
+ const box=document.getElementById('qrBox');box.innerHTML='';
+ const qr=new QRCode(box,{text:target,width:196,height:196,correctLevel:QRCode.CorrectLevel.M});
+ setTimeout(()=>{
+  const canvas=box.querySelector('canvas');
+  const img=box.querySelector('img');
+  const data=canvas?canvas.toDataURL('image/png'):(img?img.src:null);
+  const btn=document.getElementById('downloadQR');
+  if(data)btn.onclick=()=>{const a=document.createElement('a');a.href=data;a.download='HERBTRACE-'+p.id+'.png';a.click()};
+  else btn.disabled=true;
+ },300);
+}
+function printQR(){
+ const box=document.getElementById('qrBox');const canvas=box?.querySelector('canvas');const img=box?.querySelector('img');
+ const src=canvas?canvas.toDataURL('image/png'):(img?img.src:null);
+ if(!src){alert('QR code is not ready yet.');return}
+ const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to print the QR label.');return}
+ w.document.write('<html><head><title>HERBTRACE QR Label</title></head><body style="font-family:Arial;text-align:center;padding:24px"><h2>HERBTRACE</h2><img src="'+src+'" style="width:220px;height:220px"><p>Scan for product and batch information</p></body></html>');
+ w.document.close();w.onload=()=>w.print();
+}
+function renderCustomer(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ const encoded=params.get('product');
+ if(encoded){
+  try{product=decodeRecord(encoded);displayProduct(product);return}
+  catch(e){showCustomerError(e.message);return}
+ }
+ // Direct Customer View shows the most recently saved product in this browser.
+ if(!product&&products.length)product=products[products.length-1];
+ if(product){displayProduct(product);return}
+ showCustomerError('No product was selected. Please scan a valid HERBTRACE product QR code.');
+}
+function displayProduct(p){
+ document.getElementById('viewName').textContent=p.name;
+ document.getElementById('viewBrand').textContent=p.brand+' · Batch '+p.batch;
+ document.getElementById('viewBotanical').textContent=p.botanical;
+ document.getElementById('viewSource').textContent=p.source;
+ document.getElementById('viewSupplier').textContent=p.supplier;
+ document.getElementById('viewProcess').textContent=p.process;
+ document.getElementById('viewQuality').textContent=p.quality;
+}
+function showCustomerError(message){
+ document.getElementById('viewName').textContent='Product information unavailable';
+ document.getElementById('viewBrand').textContent='Invalid or unknown HERBTRACE product link';
+ ['viewBotanical','viewSource','viewSupplier','viewProcess','viewQuality'].forEach(id=>document.getElementById(id).textContent='');
+ const notice=document.querySelector('#scan .notice');notice.textContent=message+' Return to the website and scan a valid product QR code.';
+}
+function choosePlan(p){document.getElementById('plan').value=p;show('register')}
+function init(){
+ renderCompanies();updateCounts();
+ const hasProduct=new URLSearchParams(location.hash.slice(1)).has('product');
+ if(hasProduct){show('scan')}else{renderCustomer()}
+}
+window.addEventListener('hashchange',()=>{if(new URLSearchParams(location.hash.slice(1)).has('product'))show('scan')});
+init();
+
+</script>
+</body></html>
